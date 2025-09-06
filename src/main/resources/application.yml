@@ -1,0 +1,36 @@
+spring:
+  data:
+    mongodb: #mongodb configuration
+      host: ${MONGOHOST}
+      port: ${MONGOPORT}
+      database: ${DATABASE}
+      auto-index-creation: true
+
+    elasticsearch:  #elasticsearch configuration
+      client:
+        reactive:
+          endpoints: ${ESPORT}
+
+  redis: #redis configuration
+    host: ${REDISHOST}
+    port: ${REDISPORT}
+
+
+# Enable Actuator Endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+
+# Swagger / OpenAPI Configuration (using springdoc-openapi)
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui
+    display-request-duration: true
